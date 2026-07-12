@@ -1,0 +1,61 @@
+@use '../colors' as *;
+@use '../flex' as *;
+@use '../variables' as *;
+
+.input {
+  width: 100%;
+
+  &__wrapper {
+    @include flex($align: center, $gap: $spacing-sm);
+    height: $input-height;
+    padding: 0 $spacing-md;
+    background-color: $bg-input;
+    border: 0.0625rem solid $border-subtle;
+    border-radius: $radius-md;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &:focus-within {
+      border-color: $border-focus;
+      box-shadow: 0 0 0 0.1875rem rgba($accent-violet, 0.2);
+    }
+  }
+
+  &__icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: $icon-size-sm;
+    height: $icon-size-sm;
+    color: $text-muted;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__field {
+    flex: 1;
+    min-width: 0;
+    font-size: $font-size-md;
+    color: $text-white;
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+  }
+
+  &__action {
+    flex-shrink: 0;
+  }
+
+  &--error &__wrapper {
+    border-color: $error-red;
+    box-shadow: 0 0 0 0.1875rem rgba($error-red, 0.15);
+  }
+
+  &__error {
+    margin-top: $spacing-2xs;
+    font-size: $font-size-sm;
+    color: $error-red;
+  }
+}

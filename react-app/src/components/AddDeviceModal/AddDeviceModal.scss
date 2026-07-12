@@ -1,0 +1,13 @@
+@use '../../scss/colors' as *;
+@use '../../scss/variables' as *;
+
+.add-device-modal {
+  &__footer {
+    flex-direction: column;
+  }
+
+  &__submit-error {
+    font-size: $font-size-sm;
+    color: $error-red;
+  }
+}

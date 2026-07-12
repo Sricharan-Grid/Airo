@@ -1,0 +1,203 @@
+@use '../../scss/colors' as *;
+@use '../../scss/flex' as *;
+@use '../../scss/responsive' as *;
+
+.login {
+  @include flex-center;
+  min-height: 100%;
+  padding: 1.5rem;
+  background-color: $bg-dark;
+
+  &__card {
+    @include flex-column($gap: 1.75rem);
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    background-color: $bg-card;
+    border: 1px solid $border-subtle;
+    border-radius: 16px;
+    box-shadow: $shadow-card;
+
+    @include respond-to(sm) {
+      padding: 3rem 2.5rem;
+    }
+  }
+
+  &__header {
+    @include flex-column($gap: 0.75rem);
+  }
+
+  &__brand {
+    @include flex($align: center, $gap: 0.625rem);
+    margin-bottom: 0.5rem;
+  }
+
+  &__logo {
+    @include flex-center;
+    width: 20rem;
+    height: 2rem;
+    color: $accent-violet;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__brand-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: $text-white;
+    letter-spacing: -0.01em;
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $text-white;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: 0.9375rem;
+    color: $text-gray;
+    line-height: 1.5;
+  }
+
+  &__form {
+    @include flex-column($gap: 1rem);
+  }
+
+  &__field {
+    width: 100%;
+  }
+
+  &__input-wrapper {
+    @include flex($align: center, $gap: 0.75rem);
+    padding: 0 1rem;
+    height: 3rem;
+    background-color: $bg-input;
+    border: 1px solid $border-subtle;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus-within {
+      border-color: $border-focus;
+      box-shadow: 0 0 0 3px rgba($accent-violet, 0.2);
+    }
+  }
+
+  &__input-icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: $text-muted;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9375rem;
+    color: $text-white;
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+  }
+
+  &__show-btn {
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: $accent-violet-light;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $accent-violet;
+    }
+  }
+
+  &__submit {
+    @include flex-center($gap: 0.5rem);
+    width: 100%;
+    height: 3rem;
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: $text-white;
+    background: $accent-violet-gradient;
+    border-radius: 10px;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+
+    &:hover {
+      opacity: 0.92;
+    }
+
+    &:active {
+      transform: scale(0.98);
+      background: $accent-violet-dark;
+    }
+  }
+
+  &__submit-arrow {
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  &__divider {
+    @include flex($align: center, $gap: 1rem);
+  }
+
+  &__divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: $border-subtle;
+  }
+
+  &__divider-text {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: $text-muted;
+    letter-spacing: 0.05em;
+  }
+
+  &__google-btn {
+    @include flex-center($gap: 0.75rem);
+    width: 100%;
+    height: 3rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: $text-white;
+    background-color: transparent;
+    border: 1px solid $border-subtle;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      border-color: rgba($accent-violet, 0.5);
+      background-color: rgba($accent-violet, 0.08);
+    }
+
+    &:active {
+      background-color: rgba($accent-violet, 0.15);
+    }
+  }
+
+  &__google-icon {
+    @include flex-center;
+    width: 1.25rem;
+    height: 1.25rem;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@use '../colors' as *;
+@use '../flex' as *;
+@use '../variables' as *;
+
+.toggle {
+  @include flex($align: center, $gap: $spacing-sm);
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $text-gray;
+    white-space: nowrap;
+  }
+
+  &__switch {
+    position: relative;
+    width: 2.75rem;
+    height: 1.5rem;
+    background-color: $bg-input;
+    border: 0.0625rem solid $border-subtle;
+    border-radius: 1rem;
+    transition: background-color $transition-base, border-color $transition-base;
+
+    &--active {
+      background-color: $accent-violet;
+      border-color: $accent-violet;
+    }
+  }
+
+  &__thumb {
+    position: absolute;
+    top: 0.125rem;
+    left: 0.125rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    background-color: $text-white;
+    border-radius: 50%;
+    transition: transform $transition-base;
+
+    .toggle__switch--active & {
+      transform: translateX(1.25rem);
+    }
+  }
+}
+
+.segment {
+  @include flex;
+  padding: 0.25rem;
+  background-color: $bg-input;
+  border: 0.0625rem solid $border-subtle;
+  border-radius: $radius-md;
+
+  &__item {
+    flex: 1;
+    padding: $spacing-xs $spacing-sm;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $text-gray;
+    border-radius: $radius-sm;
+    transition: background-color $transition-base, color $transition-base;
+
+    &--active {
+      color: $text-white;
+      background-color: $accent-violet;
+    }
+  }
+}

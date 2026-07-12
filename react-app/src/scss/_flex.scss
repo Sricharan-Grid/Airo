@@ -1,0 +1,33 @@
+@mixin flex(
+  $direction: row,
+  $justify: flex-start,
+  $align: stretch,
+  $gap: 0,
+  $wrap: nowrap
+) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin flex-center($gap: 0) {
+  @include flex($justify: center, $align: center, $gap: $gap);
+}
+
+@mixin flex-between($gap: 0) {
+  @include flex($justify: space-between, $align: center, $gap: $gap);
+}
+
+@mixin flex-column($align: stretch, $gap: 0) {
+  @include flex($direction: column, $align: $align, $gap: $gap);
+}
+
+@mixin flex-column-center($gap: 0) {
+  @include flex($direction: column, $justify: center, $align: center, $gap: $gap);
+}

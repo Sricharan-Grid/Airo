@@ -1,0 +1,31 @@
+// Backgrounds
+$bg-dark: #1a1d24;
+$bg-card: #2c313a;
+$bg-input: #242830;
+$bg-elevated: #323844;
+$bg-sidebar: #2e313a;
+$bg-sidebar-card: #383d47;
+
+// Violet accent palette
+$accent-violet: #7b16ff;
+$accent-violet-light: #9b5ff7;
+$accent-violet-dark: #5c0fd4;
+$accent-violet-gradient: linear-gradient(180deg, $accent-violet-light 0%, $accent-violet 100%);
+
+// Text
+$text-white: #ffffff;
+$text-gray: #9ca3af;
+$text-muted: #6b7280;
+$text-placeholder: #5c6370;
+
+// Status
+$success-green: #4ade80;
+$marker-green: #22c55e;
+$error-red: #f05454;
+$warning-orange: #f59e0b;
+
+// Borders & shadows
+$border-subtle: rgba(255, 255, 255, 0.06);
+$border-focus: $accent-violet;
+$shadow-card: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.35);
+$shadow-marker: 0 0 0.5rem rgba($marker-green, 0.55);

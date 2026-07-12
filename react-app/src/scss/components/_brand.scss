@@ -1,0 +1,22 @@
+@use '../colors' as *;
+@use '../flex' as *;
+@use '../variables' as *;
+
+.brand {
+  @include flex($align: center, $gap: 0.625rem);
+
+  &__logo {
+    flex-shrink: 0;
+    width: $brand-logo-size;
+    height: $brand-logo-size;
+    object-fit: contain;
+  }
+
+  &__name {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-white;
+    letter-spacing: -0.01em;
+    text-transform: lowercase;
+  }
+}

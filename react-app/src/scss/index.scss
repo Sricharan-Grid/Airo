@@ -1,0 +1,64 @@
+@use 'colors' as *;
+@use 'variables' as *;
+@use 'flex' as *;
+@use 'responsive' as *;
+
+@use 'components/buttons';
+@use 'components/inputs';
+@use 'components/divider';
+@use 'components/card';
+@use 'components/brand';
+@use 'components/typography';
+@use 'components/modal';
+@use 'components/toggle';
+@use 'components/select';
+@use 'components/device-card';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: $bg-dark;
+  color: $text-white;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  border: none;
+  outline: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

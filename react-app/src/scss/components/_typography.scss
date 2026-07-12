@@ -1,0 +1,22 @@
+@use '../colors' as *;
+@use '../variables' as *;
+
+.heading {
+  font-weight: 700;
+  color: $text-white;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+
+  &--xl {
+    font-size: $font-size-xl;
+  }
+}
+
+.text {
+  line-height: 1.5;
+
+  &--muted {
+    font-size: $font-size-md;
+    color: $text-gray;
+  }
+}

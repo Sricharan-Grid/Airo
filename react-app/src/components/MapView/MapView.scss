@@ -1,0 +1,121 @@
+@use '../../scss/colors' as *;
+@use '../../scss/flex' as *;
+@use '../../scss/variables' as *;
+@use '../../scss/responsive' as *;
+
+.map-view {
+  width: 100%;
+  height: 100%;
+
+  &__map {
+    width: 100%;
+    height: 100%;
+    background-color: $bg-dark;
+    font-family: inherit;
+
+    .leaflet-tile-pane {
+      filter: saturate(0.75) brightness(0.92) contrast(1.05);
+    }
+
+    .leaflet-container {
+      background: $bg-dark;
+    }
+  }
+
+  &__controls {
+    @include flex-column($gap: $spacing-xs);
+    position: absolute;
+    right: $spacing-sm;
+    bottom: $spacing-sm;
+    z-index: 450;
+
+    @include respond-to(md) {
+      right: $spacing-md;
+      bottom: $spacing-md;
+    }
+
+    @include respond-to(lg) {
+      right: $spacing-lg;
+      bottom: $spacing-lg;
+    }
+  }
+
+  &__zoom {
+    @include flex-column;
+    overflow: hidden;
+    border-radius: $radius-sm;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.4);
+  }
+
+  &__control-btn {
+    @include flex-center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1;
+    color: $text-white;
+    background-color: $accent-violet;
+    transition: background-color $transition-base;
+
+    @include respond-to(md) {
+      width: 2.75rem;
+      height: 2.75rem;
+      font-size: 1.375rem;
+    }
+
+    &:hover {
+      background-color: $accent-violet-light;
+    }
+
+    &:active {
+      background-color: $accent-violet-dark;
+    }
+
+    & + & {
+      border-top: 0.0625rem solid rgba($text-white, 0.18);
+    }
+
+    &--locate {
+      border-radius: $radius-sm;
+      box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.4);
+    }
+  }
+}
+
+.map-marker {
+  background: transparent;
+  border: none;
+
+  &__svg {
+    display: block;
+    width: 1.875rem;
+    height: 2.625rem;
+    filter: drop-shadow(0 0.125rem 0.5rem rgba(0, 0, 0, 0.35));
+
+    @include respond-to(md) {
+      width: 2.25rem;
+      height: 3.25rem;
+    }
+  }
+}
+
+.leaflet-control-attribution {
+  margin-right: 0.25rem !important;
+  margin-bottom: 0.25rem !important;
+  padding: 0.125rem 0.25rem !important;
+  font-size: 0.5625rem !important;
+  color: $text-muted !important;
+  background: rgba($bg-dark, 0.75) !important;
+  border-radius: $radius-sm;
+
+  @include respond-to(md) {
+    margin-right: 0.5rem !important;
+    padding: 0.125rem 0.375rem !important;
+    font-size: 0.625rem !important;
+  }
+
+  a {
+    color: $text-gray !important;
+  }
+}

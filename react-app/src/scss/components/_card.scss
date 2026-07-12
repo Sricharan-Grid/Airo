@@ -1,0 +1,22 @@
+@use '../colors' as *;
+@use '../flex' as *;
+@use '../variables' as *;
+@use '../responsive' as *;
+
+.card {
+  background-color: $bg-card;
+  border: 0.0625rem solid $border-subtle;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+
+  &--auth {
+    @include flex-column($gap: 1.75rem);
+    width: 100%;
+    max-width: 26.25rem;
+    padding: $spacing-2xl $spacing-xl;
+
+    @include respond-to(sm) {
+      padding: $spacing-3xl $spacing-2xl;
+    }
+  }
+}

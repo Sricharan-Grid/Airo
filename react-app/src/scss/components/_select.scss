@@ -1,0 +1,41 @@
+@use '../colors' as *;
+@use '../flex' as *;
+@use '../variables' as *;
+
+.select {
+  width: 100%;
+
+  &__field {
+    width: 100%;
+    height: $input-height;
+    padding: 0 $spacing-md;
+    font-size: $font-size-md;
+    color: $text-white;
+    background-color: $bg-input;
+    border: 0.0625rem solid $border-subtle;
+    border-radius: $radius-md;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23a0a6b5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right $spacing-md center;
+    padding-right: 2.25rem;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &:focus {
+      border-color: $border-focus;
+      box-shadow: 0 0 0 0.1875rem rgba($accent-violet, 0.2);
+      outline: none;
+    }
+  }
+
+  &--error &__field {
+    border-color: $error-red;
+    box-shadow: 0 0 0 0.1875rem rgba($error-red, 0.15);
+  }
+
+  &__error {
+    margin-top: $spacing-2xs;
+    font-size: $font-size-sm;
+    color: $error-red;
+  }
+}

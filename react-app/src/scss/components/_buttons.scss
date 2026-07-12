@@ -1,0 +1,91 @@
+@use '../colors' as *;
+@use '../flex' as *;
+@use '../variables' as *;
+
+.btn {
+  @include flex-center($gap: $spacing-xs);
+  height: $btn-height;
+  padding: 0 $spacing-lg;
+  font-size: $font-size-md;
+  font-weight: 600;
+  color: $text-white;
+  border-radius: $radius-md;
+  transition: opacity $transition-base, transform $transition-fast, background-color $transition-base, border-color $transition-base;
+
+  &--full {
+    width: 100%;
+  }
+
+  &--primary {
+    background: $accent-violet-gradient;
+
+    &:hover {
+      opacity: 0.92;
+    }
+
+    &:active {
+      transform: scale(0.98);
+      background: $accent-violet-dark;
+    }
+  }
+
+  &--secondary {
+    font-weight: 500;
+    color: $text-white;
+    background-color: $bg-elevated;
+    border: 0.0625rem solid $border-subtle;
+
+    &:hover {
+      border-color: rgba($accent-violet, 0.5);
+      background-color: rgba($accent-violet, 0.08);
+    }
+  }
+
+  &--ghost {
+    font-weight: 500;
+    background-color: transparent;
+    border: 0.0625rem solid $border-subtle;
+
+    &:hover {
+      border-color: rgba($accent-violet, 0.5);
+      background-color: rgba($accent-violet, 0.08);
+    }
+
+    &:active {
+      background-color: rgba($accent-violet, 0.15);
+    }
+  }
+
+  &--text {
+    height: auto;
+    padding: 0;
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $accent-violet-light;
+
+    &:hover {
+      color: $accent-violet;
+    }
+  }
+
+  &__label {
+    line-height: 1;
+  }
+
+  &__icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: $icon-size-md;
+    height: $icon-size-md;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__arrow {
+    font-size: $font-size-lg;
+    line-height: 1;
+  }
+}

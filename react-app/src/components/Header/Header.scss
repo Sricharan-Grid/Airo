@@ -1,0 +1,139 @@
+@use '../../scss/colors' as *;
+@use '../../scss/flex' as *;
+@use '../../scss/variables' as *;
+@use '../../scss/responsive' as *;
+
+.header {
+  @include flex-between($gap: $spacing-sm);
+  position: relative;
+  z-index: 500;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  padding: $spacing-sm $spacing-md;
+  background-color: $bg-sidebar;
+  border-bottom: 0.0625rem solid $border-subtle;
+
+  @include respond-to(md) {
+    flex-wrap: nowrap;
+    gap: $spacing-md;
+    padding: $spacing-md $spacing-lg;
+  }
+
+  &__brand {
+    @include flex($align: center, $gap: $spacing-xs);
+    order: 1;
+    flex: 1;
+    min-width: 0;
+
+    @include respond-to(md) {
+      flex: 0 1 auto;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__logo {
+    height: 1.5rem;
+    max-width: 5rem;
+    object-fit: contain;
+
+    @include respond-to(md) {
+      height: 1.75rem;
+      max-width: none;
+    }
+  }
+
+  &__tagline {
+    overflow: hidden;
+    font-size: $font-size-xs;
+    color: $text-gray;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include respond-below(xs) {
+      display: none;
+    }
+
+    @include respond-to(md) {
+      font-size: $font-size-sm;
+    }
+  }
+
+  &__search {
+    order: 3;
+    width: 100%;
+    margin-top: $spacing-xs;
+
+    @include respond-to(md) {
+      order: 2;
+      flex: 1;
+      width: auto;
+      max-width: 20rem;
+      margin-top: 0;
+    }
+  }
+
+  &__search-input .input__wrapper {
+    height: 2.25rem;
+
+    @include respond-to(md) {
+      height: 2.5rem;
+    }
+  }
+
+  &__search-btn {
+    @include flex-center;
+    padding: 0;
+    color: $text-muted;
+
+    &:hover {
+      color: $accent-violet-light;
+    }
+  }
+
+  &__user {
+    order: 2;
+    flex-shrink: 0;
+
+    @include respond-to(md) {
+      order: 3;
+    }
+  }
+
+  &__user-info {
+    @include flex($align: center, $gap: $spacing-xs);
+    padding: $spacing-2xs;
+  }
+
+  &__avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    object-fit: cover;
+    border-radius: 50%;
+
+    @include respond-to(md) {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  &__email {
+    max-width: 6rem;
+    overflow: hidden;
+    font-size: $font-size-xs;
+    color: $text-white;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include respond-to(sm) {
+      max-width: 10rem;
+      font-size: $font-size-sm;
+    }
+  }
+
+  &__chevron {
+    @include flex-center;
+    width: 0.75rem;
+    height: 0.75rem;
+    color: $text-muted;
+  }
+}

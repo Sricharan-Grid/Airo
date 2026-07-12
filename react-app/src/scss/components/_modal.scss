@@ -1,0 +1,110 @@
+@use '../colors' as *;
+@use '../flex' as *;
+@use '../variables' as *;
+@use '../responsive' as *;
+
+.modal {
+  @include flex-center;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: $spacing-md;
+  align-items: flex-end;
+
+  @include respond-to(sm) {
+    padding: $spacing-lg;
+    align-items: center;
+  }
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+  }
+
+  &__dialog {
+    @include flex-column($gap: $spacing-lg);
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 28rem;
+    max-height: 92vh;
+    overflow-y: auto;
+    padding: $spacing-lg;
+    background-color: $bg-card;
+    border: 0.0625rem solid $border-subtle;
+    border-radius: $radius-lg $radius-lg 0 0;
+    box-shadow: $shadow-card;
+    -webkit-overflow-scrolling: touch;
+
+    @include respond-to(sm) {
+      max-height: 90vh;
+      padding: $spacing-xl;
+      border-radius: $radius-lg;
+    }
+  }
+
+  &__header {
+    @include flex-between;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: 600;
+    color: $text-white;
+  }
+
+  &__close {
+    @include flex-center;
+    width: 2rem;
+    height: 2rem;
+    color: $text-gray;
+    border-radius: $radius-sm;
+    transition: color $transition-base, background-color $transition-base;
+
+    &:hover {
+      color: $text-white;
+      background-color: rgba($text-white, 0.06);
+    }
+  }
+
+  &__body {
+    @include flex-column($gap: $spacing-md);
+  }
+
+  &__footer {
+    @include flex($gap: $spacing-sm);
+  }
+}
+
+.form-field {
+  @include flex-column($gap: $spacing-xs);
+
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $text-gray;
+  }
+
+  &__textarea {
+    min-height: 5rem;
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-md;
+    color: $text-white;
+    background-color: $bg-input;
+    border: 0.0625rem solid $border-subtle;
+    border-radius: $radius-md;
+    resize: vertical;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+
+    &:focus {
+      border-color: $border-focus;
+      box-shadow: 0 0 0 0.1875rem rgba($accent-violet, 0.2);
+      outline: none;
+    }
+  }
+}
